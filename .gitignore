@@ -1,0 +1,11 @@
+# partidas e grupos salvos (têm nomes e tokens dos jogadores)
+sala.json
+arquivo.json
+*.tmp
+
+# senhas locais
+.env
+
+# arquivos do Python e do sistema
+__pycache__/
+.DS_Store
