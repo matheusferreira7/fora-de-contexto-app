@@ -6,7 +6,7 @@ App companheiro do jogo de tabuleiro **Fora de Contexto**, um jogo de impostor p
 
 Cada jogador usa o próprio celular. O app entrega as cartas secretas, controla a vez e o tempo, recolhe os votos e calcula os pontos. O tabuleiro, os pinos e as cartas de modo continuam físicos: cada carta tem um QR code que o app lê para escolher o modo.
 
-**Endereço da hospedagem:** https://fora-de-contexto.squareweb.app (só abre enquanto a hospedagem estiver ativa; para testar a qualquer momento, rode [no computador](#no-computador-em-rede-local))
+**Onde rodar:** o site foi publicado para a apresentação do trabalho e não está mais no ar. Para testar, rode [no computador](#no-computador-em-rede-local).
 
 <p>
   <img src="prints/readme/01-cadastro.jpg" width="150" alt="Cadastro com as 16 cores dos pinos">
@@ -38,9 +38,9 @@ Cadastro, carta do inocente, carta do impostor, Evento Caótico, votação e res
 
 ## Como testar
 
-### No site, sem instalar nada
+### Uma partida de teste
 
-1. Abra https://fora-de-contexto.squareweb.app em **4 aparelhos**. Para testar sozinho num computador, use 4 navegadores separados, por exemplo Chrome, uma janela anônima do Chrome, Safari e uma janela privada do Safari. Cada navegador conta como um jogador.
+1. Ligue o servidor [no computador](#no-computador-em-rede-local) e abra o endereço que o terminal mostra em **4 aparelhos** na mesma rede Wi-Fi. Para testar sozinho num computador, use 4 navegadores separados, por exemplo Chrome, uma janela anônima do Chrome, Safari e uma janela privada do Safari. Cada navegador conta como um jogador.
 2. Em cada um, digite um nome, escolha a cor do pino e toque em **Entrar na sala**.
 3. Na sala, toque em **🎲 Aleatório**, ou em **Começar partida** para votar o modo.
 4. Votem o tema, joguem as rodadas (o **Pronto** passa a vez) e votem em quem é o impostor.
@@ -56,7 +56,7 @@ python3 server.py
 - **QR code (opcional):** `pip3 install segno` faz aparecer o QR da sala na tela. Sem ele, o jogo funciona igual.
 - **Jogadores:** abram o endereço que o terminal mostra (`http://<ip-do-computador>:8765/`), na mesma rede Wi-Fi. No próprio computador, `http://localhost:8765/`.
 - **Mesa (opcional):** `http://localhost:8765/mesa`, uma tela grande para projetar.
-- **Câmera:** o **📷 Ler carta** precisa de https, então só funciona no site no ar (ou em `localhost`).
+- **Câmera:** o **📷 Ler carta** precisa de https, então só funciona em `localhost` ou com o app hospedado em https.
 
 ### Testes automáticos
 
@@ -179,7 +179,7 @@ QR do tabuleiro → cadastro (nome + cor do pino) → sala (4 a 10)
 
 ## Hospedagem
 
-O jogo está na **Square Cloud**, plano Hobby, em https://fora-de-contexto.squareweb.app.
+O jogo ficou na **Square Cloud**, plano Hobby, para a apresentação do trabalho. Hoje o site não está mais no ar. Esta parte registra como a hospedagem foi feita.
 
 - **Por que um endereço fixo:** os QRs das cartas e do tabuleiro são impressos, então o endereço não pode mudar. Antes, foram avaliados o túnel da Cloudflare (grátis, mas com endereço novo a cada vez) e o Render (só no cartão).
 - **Configuração:** o `squarecloud.app` manda rodar o `server.py` com 512 MB. A porta vem da variável `PORT`.
@@ -191,7 +191,7 @@ O jogo está na **Square Cloud**, plano Hobby, em https://fora-de-contexto.squar
     requirements.txt fonts licencas README.md DETALHES.md HISTORICO.md prints/readme -x '*.DS_Store'
   ```
 
-- **Cartas físicas:** o QR de cada carta aponta para `https://fora-de-contexto.squareweb.app/carta/MODO`, com `MODO` igual a `PALAVRA`, `PERGUNTA`, `DESENHO` ou `PERSONALIDADE`. O QR do tabuleiro é só o endereço do site.
+- **Cartas físicas:** o QR de cada carta aponta para `https://fora-de-contexto.squareweb.app/carta/MODO`, com `MODO` igual a `PALAVRA`, `PERGUNTA`, `DESENHO` ou `PERSONALIDADE`. O QR do tabuleiro é só o endereço do site. Com o site fora do ar, a câmera do celular não abre esses endereços; na partida, use **🎲 Aleatório** ou a votação do modo.
 
 ---
 
